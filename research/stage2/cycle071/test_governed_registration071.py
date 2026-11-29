@@ -2,9 +2,9 @@ import base64
 from datetime import datetime, timezone
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
-from review_attestation069 import canonical_receipt, SCOPE
-from reviewer_registry070 import trusted_key_map
-from governed_registration071 import authorize_and_register
+from research.stage2.cycle069.review_attestation069 import canonical_receipt, SCOPE
+from research.stage2.cycle070.reviewer_registry070 import trusted_key_map
+from research.stage2.cycle071.governed_registration071 import authorize_and_register
 
 NOW=datetime(2026,11,29,12,tzinfo=timezone.utc)
 def fixture():
@@ -29,7 +29,7 @@ def test_revoked_reviewer_cannot_reach_registry(tmp_path):
     assert out["registered"] is False and out["stage_promotion"] is False
 def test_valid_signature_reaches_registry_adapter(tmp_path,monkeypatch):
     m,c,k,r=fixture()
-    import heldout_gate068
+    import research.stage2.cycle069.heldout_gate068 as heldout_gate068
     seen={}
     def fake_register(path,metadata,cases,**kwargs):
         seen.update(kwargs)
