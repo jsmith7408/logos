@@ -1,0 +1,7 @@
+# Cycle 078 — Native finite Bayesian induction
+- Verified all 15 inherited Cycle 077 manifest entries. Prior modified files preserved under history078.
+- Added induce operation to the isolated native worker, response contract and acceptance domains. Exact posterior predictive probability over caller-supplied binary hypotheses, nonnegative prior weights and conditionally independent symmetric observation noise. Limits: 16 hypotheses, 32 observations, 512-bit fractions, shared work budget. Noisy evidence reweights alternatives; noiseless counterexamples eliminate them. Zero evidence mass abstains; confidence remains null.
+- Fixed acceptance result required-key subset check. Induction is now an explicit required domain. Semantic deduplication for induction is not implemented.
+- 34 targeted tests and 22 installed-package tests passed; 60 seeded comparisons (7801) matched an independent integer likelihood oracle. Offline wheel installed using system dependencies; system pytest used against installed package after missing pytest in venv.
+- Initial full root run and second-half run timed out; four disjoint root batches completed (139,79,33,28 tests; nine subtests), all 46 root files. Archived duplicate suites excluded. No independent V5 certification.
+- No external benchmark, autonomous hypothesis generation, calibrated confidence, or stage promotion. No V5 modifications or external AI inference. Parallel remote 077 checkpoint not consolidated locally.
