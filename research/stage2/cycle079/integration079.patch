@@ -1,0 +1,45 @@
+--- a/package/logos_stage2/stage2_unified032.py
++++ b/package/logos_stage2/stage2_unified032.py
+@@ -24,6 +24,9 @@
+         if op=='probability':
+             from .stage2_probability028 import evaluate
+             return evaluate(data, number)
++        if op=='discover':
++            from .discovery079 import evaluate
++            return evaluate(data, number)
+         if op=='induce':
+             from .induction078 import evaluate
+             return evaluate(data, number)
+--- a/package/logos_stage2/contract038.py
++++ b/package/logos_stage2/contract038.py
+@@ -6,7 +6,7 @@
+     if type(r) is not dict or 'confidence' not in r or r['confidence'] is not None: return False
+     s=r.get('status'); op=req.get('operation') if type(req) is dict else None
+     if s=='abstain': return set(r)<= {'status','confidence','trace'} and ('trace' not in r or r['trace']==[])
+-    if op in ('add','subtract','multiply','divide','probability','causal','induce'):
++    if op in ('add','subtract','multiply','divide','probability','causal','induce','discover'):
+         v=r.get('value')
+         if s!='solved' or set(r)!={'status','confidence','value'} or type(v) is not str or len(v)>312 or not re.fullmatch(r'-?\d+(?:/\d+)?',v): return False
+         try:
+--- a/package/logos_stage2/acceptance064.py
++++ b/package/logos_stage2/acceptance064.py
+@@ -8,7 +8,7 @@
+     'multiply': 'arithmetic', 'divide': 'arithmetic',
+     'entail': 'propositional', 'predicate': 'predicate',
+     'causal': 'causal', 'probability': 'probability',
+-    'induce': 'induction',
++    'induce': 'induction', 'discover': 'induction',
+     'constraints': 'constraints', 'compose': 'composition',
+ }
+ REQUIRED = tuple(sorted(set(DOMAINS.values()) | {'abstention'}))
+--- a/package/pyproject.toml
++++ b/package/pyproject.toml
+@@ -3,7 +3,7 @@
+ build-backend = 'setuptools.build_meta'
+ [project]
+ name = 'logos-stage2'
+-version = '6.0.0a65'
++version = '6.0.0a66'
+ requires-python = '>=3.10'
+ dependencies = ['cryptography>=41']
+ [project.scripts]
