@@ -1,0 +1,4 @@
+Local Alpha 0.96 source: 147 passed in 16.24s
+9 passed in 9.31s
+1 passed in 8.45s
+Full runtime not yet synchronized.
