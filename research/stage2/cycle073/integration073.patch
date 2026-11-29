@@ -1,0 +1,171 @@
+--- a/package/logos_stage2/benchmark050.py
++++ b/package/logos_stage2/benchmark050.py
+@@ -5,7 +5,7 @@
+ from .semantic054 import fingerprint
+ from .acceptance064 import assess
+ 
+-def evaluate(path, registry):
++def load_json(path):
+     with Path(path).open('rb') as f:
+         raw=f.read(1048577)
+     if len(raw)>1048576: raise ValueError('dataset too large')
+@@ -17,7 +17,15 @@
+         return d
+     def invalid_constant(value):
+         raise ValueError('nonfinite JSON constant')
+-    data=json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid_constant)
++    return json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid_constant), raw
++
++def evaluate(path, registry, *, evidence=None, now=None):
++    """Evaluate internal cases or explicitly governed held-out evidence.
++
++    A signature is not independent authorship. The caller must supply an
++    owner-governed key list; never trust keys taken from the dataset publisher.
++    """
++    data, raw = load_json(path)
+     if type(data) is not dict or set(data)!={'source','split','cases'} or data['split'] not in ('training','development','heldout') or type(data['source']) is not str or not data['source']: raise ValueError('invalid metadata')
+     cases=data['cases']; split=data['split']; keys=set(); ids=set(); semantic={}
+     if type(cases) is not list or not 1<=len(cases)<=256: raise ValueError('invalid case count')
+@@ -33,7 +41,15 @@
+             semantic[sem]=key
+         json.dumps(c['expected'],allow_nan=False)
+     digest=hashlib.sha256(raw).hexdigest()
++    review=None
++    if evidence is not None:
++        if type(evidence) is not dict or set(evidence)!={"metadata","key_records","receipt"}:
++            raise ValueError("invalid governed evidence bundle")
++        if split != "heldout" or not isinstance(evidence["metadata"],dict) or evidence["metadata"].get("split") not in ("test","held_out"):
++            raise ValueError("governed evaluation requires held-out split")
++        from .governed_registration072 import authorize_and_register
+     db=sqlite3.connect(registry)
++    db.execute("PRAGMA foreign_keys=ON")
+     try:
+         with db:
+             db.execute('BEGIN IMMEDIATE')
+@@ -54,9 +70,13 @@
+                 if old and old[0]!=split: raise ValueError('cross-split request overlap')
+                 db.execute('INSERT OR IGNORE INTO requests VALUES (?,?)',(key,split))
+             db.execute('INSERT OR IGNORE INTO datasets VALUES (?,?)',(digest,split))
++            if evidence is not None:
++                review=authorize_and_register(evidence['metadata'],cases,evidence['key_records'],evidence['receipt'],registry,now=now,_connection=db)
++                if not review.get('registered') or not review.get('review_signature_verified'):
++                    raise ValueError('governed evidence rejected: '+str(review.get('reason','unknown')))
+     finally: db.close()
+     results=[]
+     for c in cases:
+         actual=dispatch(c['request']); expected=c['expected']
+         results.append({'id':c['id'],'actual':actual,'expected':expected,'passed':all(k in actual and type(actual[k]) is type(v) and actual[k]==v for k,v in expected.items())})
+-    return {'sha256':digest,'split':split,'source':data['source'],'independence_verified':False,'total':len(results),'passed':sum(r['passed'] for r in results),'results':results,'acceptance':assess(cases,results)}
++    return {'sha256':digest,'split':split,'source':data['source'],'independence_verified':False,'evaluation_mode':'governed' if review else 'internal','review_signature_verified':bool(review),'stage_promotion':False,'total':len(results),'passed':sum(r['passed'] for r in results),'results':results,'acceptance':assess(cases,results)}
+--- a/package/logos_stage2/benchmark_cli050.py
++++ b/package/logos_stage2/benchmark_cli050.py
+@@ -1,13 +1,17 @@
+ """Supported benchmark entry point with mandatory explicit registry."""
+ import argparse, json
+-from .benchmark050 import evaluate
++from .benchmark050 import evaluate, load_json
+ 
+ def main(argv=None):
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('dataset')
+     parser.add_argument('--registry', required=True)
++    parser.add_argument("--evidence", help="Owner-governed metadata, key records and receipt JSON")
+     args=parser.parse_args(argv)
+-    result=evaluate(args.dataset,args.registry)
++    evidence=load_json(args.evidence)[0] if args.evidence else None
++    if args.evidence and type(evidence) is not dict:
++        parser.error("invalid governed evidence bundle")
++    result=evaluate(args.dataset,args.registry,evidence=evidence)
+     print(json.dumps(result,sort_keys=True))
+     return int(result['passed']!=result['total'])
+ 
+--- a/package/logos_stage2/heldout_gate068.py
++++ b/package/logos_stage2/heldout_gate068.py
+@@ -36,7 +36,7 @@
+ 
+ def register_dataset(db_path: str | Path, metadata: dict, cases: list, *,
+                      review_attestation: dict | None = None,
+-                     trusted_reviewers: dict | None = None) -> dict:
++                     trusted_reviewers: dict | None = None, _connection=None) -> dict:
+     """Register a provenance-consistent dataset, rejecting cross-split reuse.
+ 
+     Registration is transactional. Re-registering the same dataset id with
+@@ -70,12 +70,18 @@
+     evidence["review_attestation"] = review
+     if split not in {"train", "validation", "test", "held_out"}:
+         raise ValueError("unsupported split")
+-    con = sqlite3.connect(str(db_path), timeout=10, isolation_level=None)
++    owned = _connection is None
++    con = sqlite3.connect(str(db_path), timeout=10, isolation_level=None) if owned else _connection
+     try:
+-        con.execute("PRAGMA foreign_keys=ON")
+-        con.execute("PRAGMA journal_mode=WAL")
+-        con.executescript(SCHEMA)
+-        con.execute("BEGIN IMMEDIATE")
++        if owned:
++            con.execute("PRAGMA foreign_keys=ON")
++            con.execute("PRAGMA journal_mode=WAL")
++            con.execute("BEGIN IMMEDIATE")
++        elif not con.in_transaction:
++            raise ValueError("shared registry connection requires transaction")
++        for statement in SCHEMA.split(";"):
++            if statement.strip():
++                con.execute(statement)
+         by_id = con.execute(
+             "SELECT split, content_sha256 FROM benchmark_datasets WHERE dataset_id=?",
+             (dataset_id,),
+@@ -84,7 +90,7 @@
+             if by_id != (split, fingerprint):
+                 raise ValueError("dataset_id already registered with different split or content")
+             persist_review(con)
+-            con.execute("COMMIT")
++            if owned: con.execute("COMMIT")
+             return {**evidence, "registered": True, "idempotent": True,
+                     "independence_verified": review["verified"], "stage_promotion": False}
+         conflicts = con.execute(
+@@ -98,12 +104,12 @@
+             (dataset_id, split, fingerprint, len(cases)),
+         )
+         persist_review(con)
+-        con.execute("COMMIT")
++        if owned: con.execute("COMMIT")
+         return {**evidence, "registered": True, "idempotent": False,
+                 "independence_verified": review["verified"], "stage_promotion": False}
+     except Exception:
+-        if con.in_transaction:
++        if owned and con.in_transaction:
+             con.execute("ROLLBACK")
+         raise
+     finally:
+-        con.close()
++        if owned: con.close()
+--- a/package/logos_stage2/governed_registration072.py
++++ b/package/logos_stage2/governed_registration072.py
+@@ -14,7 +14,7 @@
+     return value.astimezone(timezone.utc)
+ 
+ 
+-def authorize_and_register(metadata, cases, key_records, receipt, registry_path, *, now=None):
++def authorize_and_register(metadata, cases, key_records, receipt, registry_path, *, now=None, _connection=None):
+     evidence = validate_provenance(metadata, cases)
+     if evidence['split'] not in ('test', 'held_out'):
+         raise ValueError('held-out split required')
+@@ -51,6 +51,6 @@
+     review = verify_review_attestation(metadata, receipt, keys)
+     if not review['verified']:
+         return reject(review['reason'])
+-    result = register_dataset(registry_path, metadata, cases, review_attestation=receipt, trusted_reviewers=keys)
++    result = register_dataset(registry_path, metadata, cases, review_attestation=receipt, trusted_reviewers=keys, _connection=_connection)
+     return {**result, 'review_signature_verified': True,
+             'independence_verified': False, 'stage_promotion': False}
+--- a/package/pyproject.toml
++++ b/package/pyproject.toml
+@@ -3,7 +3,7 @@
+ build-backend = 'setuptools.build_meta'
+ [project]
+ name = 'logos-stage2'
+-version = '6.0.0a59'
++version = '6.0.0a60'
+ requires-python = '>=3.10'
+ dependencies = ['cryptography>=41']
+ [project.scripts]
