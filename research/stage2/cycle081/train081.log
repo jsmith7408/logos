@@ -1,0 +1,2 @@
+seed=8101 train_seed=8102 test_seed=8103 train_rows= 2700 test_rows= 900 epochs=18
+test_correct= 762 majority_baseline= 589

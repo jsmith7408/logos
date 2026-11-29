@@ -1,0 +1,21 @@
+{
+  "cycle": 81,
+  "stage": 2,
+  "release": "6.0.0a68",
+  "inherited_manifest_verified": 19,
+  "source_tests_passed": 75,
+  "installed_tests_passed": 13,
+  "neural_train_rows": 2700,
+  "neural_eval_rows": 900,
+  "neural_eval_correct": 762,
+  "majority_baseline_correct": 589,
+  "oracle_csp_instances": 100,
+  "oracle_modes": 2,
+  "large_variable_case": 64,
+  "large_domain_case": 256,
+  "full_root_regression_complete": false,
+  "independence_verified": false,
+  "stage_promotion": false,
+  "v5_modified": false,
+  "neural_speedup_demonstrated": false
+}

@@ -1,0 +1,45 @@
+--- a/package/logos_stage2/stage2_unified032.py
++++ b/package/logos_stage2/stage2_unified032.py
+@@ -15,6 +15,9 @@
+         if type(req) is not dict or set(req)!={'operation','input'}: raise ValueError('schema')
+         charge(16)
+         op=req['operation']; data=req['input']
++        if op=='constraints_adaptive':
++            from .neural_csp081 import evaluate
++            return evaluate(data)
+         if op=='constraints':
+             from .stage2_constraints028 import evaluate
+             return evaluate(data)
+--- a/package/logos_stage2/contract038.py
++++ b/package/logos_stage2/contract038.py
+@@ -19,7 +19,7 @@
+         if type(n) is not int or not 0<=n<=1024: return False
+         if s=='contradiction': return n==0 and v is None and c is None
+         return s=='solved' and n>0 and type(v) is bool and (c is None if v else type(c) is dict and all(type(k) is str and type(x) is bool for k,x in c.items()))
+-    if op=='constraints':
++    if op in ('constraints','constraints_adaptive'):
+         if set(r)!={'status','confidence','solution'}: return False
+         x=r['solution']; return (s=='unsatisfiable' and x is None) or (s=='satisfiable' and type(x) is dict and all(type(k) is str and type(v) is int for k,v in x.items()))
+     if op=='compose':
+--- a/package/logos_stage2/acceptance064.py
++++ b/package/logos_stage2/acceptance064.py
+@@ -9,7 +9,7 @@
+     'entail': 'propositional', 'predicate': 'predicate',
+     'causal': 'causal', 'counterfactual': 'causal', 'probability': 'probability',
+     'induce': 'induction', 'discover': 'induction',
+-    'constraints': 'constraints', 'compose': 'composition',
++    'constraints': 'constraints', 'constraints_adaptive': 'constraints', 'compose': 'composition',
+ }
+ REQUIRED = tuple(sorted(set(DOMAINS.values()) | {'abstention'}))
+ 
+--- a/package/pyproject.toml
++++ b/package/pyproject.toml
+@@ -3,7 +3,7 @@
+ build-backend = 'setuptools.build_meta'
+ [project]
+ name = 'logos-stage2'
+-version = '6.0.0a67'
++version = '6.0.0a68'
+ requires-python = '>=3.10'
+ dependencies = ['cryptography>=41']
+ [project.scripts]
