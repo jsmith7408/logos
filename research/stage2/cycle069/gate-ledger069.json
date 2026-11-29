@@ -1,0 +1,30 @@
+{
+  "cycle": 69,
+  "stage": 2,
+  "release": "6.0.0a56",
+  "implemented": [
+    "Ed25519 reviewer attestation verification",
+    "trusted reviewer public-key allowlist",
+    "attestation bound to dataset ID and SHA-256 fingerprint",
+    "explicit authorship and answer-key review scope",
+    "independence flag only after valid trusted signature"
+  ],
+  "tests": {
+    "combined": "26/26 passed",
+    "elapsed_seconds": 0.2,
+    "offline_wheel": "passed via pip wheel",
+    "clean_venv_install": "passed",
+    "import_smoke": "passed"
+  },
+  "external_reviewer_receipt_available": false,
+  "independent_benchmark_acquired": false,
+  "independence_verified_for_project_datasets": false,
+  "full_inherited_regression": "outstanding",
+  "github_publication": "in progress",
+  "stage_promotion": false,
+  "limitations": [
+    "signature authenticates receipt and trusted key, not reviewer competence or truthfulness",
+    "trusted-key provisioning and revocation governance remain external",
+    "cryptography is a runtime dependency"
+  ]
+}
