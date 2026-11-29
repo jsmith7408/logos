@@ -1,0 +1,75 @@
+{
+  "cycle": 84,
+  "experiment": {
+    "final": {
+      "correct": 198,
+      "full_sequences_correct": 21,
+      "mean_loss_including_unpredictable_start": 0.45369070638694126,
+      "sequences": 36,
+      "total": 216
+    },
+    "initial": {
+      "correct": 18,
+      "full_sequences_correct": 0,
+      "mean_loss_including_unpredictable_start": 2.381254276176814,
+      "sequences": 36,
+      "total": 216
+    },
+    "longer": {
+      "correct": 284,
+      "full_sequences_correct": 12,
+      "mean_loss_including_unpredictable_start": 0.48665650842566455,
+      "sequences": 36,
+      "total": 324
+    },
+    "parameters": 628,
+    "seeds": [
+      8401,
+      8402
+    ],
+    "train_sequences": 48,
+    "updates": 2500
+  },
+  "independence_verified": false,
+  "inherited_checks": 17,
+  "installed_passed": 57,
+  "parameters": 628,
+  "pilot": {
+    "final": {
+      "correct": 138,
+      "full_sequences_correct": 8,
+      "mean_loss_including_unpredictable_start": 0.7250802084019637,
+      "sequences": 36,
+      "total": 180
+    },
+    "initial": {
+      "correct": 15,
+      "full_sequences_correct": 0,
+      "mean_loss_including_unpredictable_start": 2.373336426237324,
+      "sequences": 36,
+      "total": 180
+    },
+    "parameters": 628,
+    "seeds": [
+      8401,
+      8402
+    ],
+    "train_sequences": 36,
+    "updates": 900
+  },
+  "release": "6.0.0a71",
+  "root_batch_counts": [
+    77,
+    124,
+    91,
+    84
+  ],
+  "root_files": 52,
+  "root_subtests": 9,
+  "root_tests": 376,
+  "stage": 2,
+  "stage_promotion": false,
+  "targeted_source_passed": 57,
+  "v5_modified": false,
+  "wheel_built": true
+}
