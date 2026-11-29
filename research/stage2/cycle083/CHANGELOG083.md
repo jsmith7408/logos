@@ -1,0 +1,6 @@
+# Cycle 083 — Native differentiable attention
+- Recovered Cycle 082; verified all 12 inherited manifest entries.
+- Added trainable embedding lookup, transpose, scalar scaling, stable masked row softmax and single-head scaled dot-product attention with Q/K/V projection support, using the existing native reverse-mode matrix engine.
+- Trained 56 parameters (embedding, Q and K projections; values supplied directly) on 300 synthetic three-item key/value sequences over six known IDs for 12 epochs. Separate 200 examples of lengths 4–6: correct value and key selection 200/200, uniform value baseline 136/200, untrained value accuracy 141/200; MSE 0.7764630283739834 to 0.0026513935563336733. Seeds 8301/8302/8303. This is synthetic length generalization, not language comprehension or independent certification.
+- 42 targeted source and 42 installed tests passed; 13 finite-difference Q/K/V gradient coordinates, masked softmax and 128-item forward context tested. All 51 root files passed in four batches (77,124,91,69 tests; nine subtests). Historical duplicate suites excluded. Offline wheel installed using existing dependencies and pytest.
+- Attention remains a library, not yet a full transformer or isolated dispatch operation. Quadratic self-attention costs remain; no external AI inference, V5 changes, independent certification or stage promotion.
