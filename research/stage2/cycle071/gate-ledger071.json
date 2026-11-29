@@ -1,0 +1,27 @@
+{
+  "cycle": 71,
+  "stage": 2,
+  "release": "6.0.0a58",
+  "implemented": [
+    "composed trusted-key authorization and Ed25519 receipt verification",
+    "revocation/validity/scope checks precede attestation verification",
+    "invalid receipts rejected before persistent registry invocation",
+    "successful verified receipts delegated to SQLite registry"
+  ],
+  "tests": {
+    "authored": 5,
+    "executed": false,
+    "reason": "no repository execution environment available in this run"
+  },
+  "external_reviewer_receipt_available": false,
+  "independent_benchmark_acquired": false,
+  "full_inherited_regression": "outstanding",
+  "end_to_end_runtime_verification": "outstanding",
+  "github_publication": "branch and draft PR pending",
+  "stage_promotion": false,
+  "limitations": [
+    "module path must include Cycle 069, 070 and 068 modules",
+    "registry import is lazy and deployment package wiring must be validated",
+    "reviewer signature does not prove reviewer competence or honesty"
+  ]
+}
