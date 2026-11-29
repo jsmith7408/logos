@@ -1,0 +1,1 @@
+Cycle 108: manifest verification rejects duplicate, escaping, missing and mismatched members. One targeted test passed locally. Full runtime synchronization and Stage 2 certification remain outstanding.
