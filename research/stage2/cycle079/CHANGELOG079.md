@@ -1,0 +1,6 @@
+# Cycle 079 — Bounded native sequence hypothesis discovery
+- Verified 24 inherited Cycle 078 SHA-256 entries. Preserved replaced files in history079.
+- Added discover operation: exact constant, linear, quadratic and periodic (2–4) hypotheses. Fits minimum prefix and checks remaining observations, eliminates redundant encodings, requires at least two validation observations for one survivor and consensus among all fitting candidates. Bounded to 32 observations and 512-bit exact fractions; no calibrated confidence or universal discovery claim.
+- 44 targeted source tests and 44 installed-package tests passed, including 60 generated unseen-next-value checks (seeds 7901 and 7902). Wheel built offline; dependencies reused and system pytest used after venv lacked pytest.
+- Full root suite collected 301 tests but timed out. A CLI test failure was traced to LOGOS051_BIN incorrectly pointing to an executable instead of its directory; corrected targeted rerun passed 9 tests. Full current regression remains unverified.
+- No independently authored sequence benchmark or semantic deduplication for discover. No external AI inference, V5 modifications or stage promotion. Parallel Cycle 077 checkpoint remains unconsolidated locally.
