@@ -26,5 +26,4 @@ def train(updates=900):
         r=rng.choice(train_rows); p,_=step(p,r[:-1],r[1:],.04)
     return dict(seeds=[8401,8402],updates=updates,train_sequences=len(train_rows),parameters=sum(len(a)*len(a[0]) for a in p.values()),initial=before,final=metrics(p,evaluation),weights=p)
 
-
 if __name__=='__main__': print(json.dumps(train(),sort_keys=True))
