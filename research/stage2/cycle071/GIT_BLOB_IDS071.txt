@@ -1,0 +1,4 @@
+3d56f6560b48a560cff7b2d3834816ef6c73416c  research/stage2/cycle071/governed_registration071.py
+7c08b746b913105ff4a96bf218eeb174d73708b4  research/stage2/cycle071/test_governed_registration071.py
+f6dda0235e0d93070ac48496f2d7f03edd3f06af  research/stage2/cycle071/CHANGELOG071.md
+1f2a4536359187dc5878eded2f963a2b0e83b433  research/stage2/cycle071/gate-ledger071.json

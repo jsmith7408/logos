@@ -1,0 +1,28 @@
+{
+  "cycle": 71,
+  "stage": 2,
+  "release": "6.0.0a58",
+  "implemented": [
+    "composed Cycle 070 trusted-key authorization with Cycle 069 Ed25519 receipt verification",
+    "fail-closed validation of dataset ID, lowercase SHA-256 fingerprint, held-out split and nonempty cases",
+    "transactional SQLite persistence of reviewer ID, key fingerprint and signed receipt",
+    "idempotent identical registration",
+    "conflicting registration and cross-split fingerprint collision rejection"
+  ],
+  "tests": {
+    "authored": 6,
+    "executed": false,
+    "reason": "GitHub connector provides source operations but no repository execution environment in this run"
+  },
+  "external_reviewer_receipt_available": false,
+  "independent_benchmark_acquired": false,
+  "full_inherited_regression": "outstanding",
+  "end_to_end_runtime_verification": "outstanding",
+  "github_publication": "development branch and draft PR pending",
+  "stage_promotion": false,
+  "limitations": [
+    "reviewer signature authenticates receipt and trusted key but not reviewer competence or truthfulness",
+    "provenance of actual benchmark authoring and answer key still requires independent evidence",
+    "runtime tests and packaging integration remain outstanding"
+  ]
+}
