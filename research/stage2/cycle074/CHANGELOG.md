@@ -1,0 +1,1 @@
+Cycle 074: exact finite Boolean joint inference, conditional probability, impossible evidence and bounded enumeration. No causal identification or independent validation claimed. Cycles 072 and 073 manifests verified and tests rerun (12 and 10 passed). Acceptance: all targeted tests pass; full integration and inherited regression remain outstanding.

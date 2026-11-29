@@ -1,0 +1,31 @@
+{
+  "stage": 2,
+  "cycle": 74,
+  "promotion": false,
+  "gates": {
+    "runtime": "partial",
+    "arithmetic": "targeted rational tests passed",
+    "deduction": "local 072/073 tests rerun",
+    "induction": "outstanding",
+    "propositional": "12 local tests passed",
+    "predicate": "10 local tests passed",
+    "causal": "outstanding",
+    "probability": "13 targeted tests passed; finite Boolean joint only",
+    "constraints": "partial",
+    "composition": "partial",
+    "bounds": "targeted tests passed",
+    "abstention": "targeted tests passed",
+    "reproducibility": "targeted order test passed",
+    "inherited_regression": "full suite outstanding",
+    "independent_heldout": "outstanding",
+    "installation": "outstanding",
+    "publication": "074 artifacts verified; 072/073 pending",
+    "security": "outstanding",
+    "live_provider": "outstanding",
+    "comparative": "outstanding"
+  },
+  "acceptance": {
+    "probability": "exact rational marginal and conditional results, zero evidence undefined, malformed weights rejected, deterministic order and budget abstention; all 13 tests pass",
+    "stage": "all gates independently evidenced before promotion"
+  }
+}
