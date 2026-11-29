@@ -1,0 +1,11 @@
+[build-system]
+requires = ['setuptools>=61']
+build-backend = 'setuptools.build_meta'
+[project]
+name = 'logos-stage2'
+version = '6.0.0a78'
+requires-python = '>=3.10'
+dependencies = ['cryptography>=41']
+[project.scripts]
+logos-stage2 = 'logos_stage2.cli041:main'
+logos-benchmark = 'logos_stage2.benchmark_cli050:main'
