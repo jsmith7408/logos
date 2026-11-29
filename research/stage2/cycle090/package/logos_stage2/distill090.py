@@ -32,4 +32,3 @@ def step(config,p,state,teacher_config,teacher,ids,targets,*,position_period=Non
     g=loss.backward(); logits.tape.charge(12*parameter_count(config))
     q,s,n=update(p,state,{k:g[node] for k,node in nodes.items()},lr=lr,clip=1.)
     return q,s,loss.data[0],n
-
