@@ -25,3 +25,11 @@ def test_bad_signature():
 def test_registry_independence_requires_signature(tmp_path):
     m,r,t=setup(); out=register_dataset(tmp_path/"review.db",m,CASES,review_attestation=r,trusted_reviewers=t)
     assert out["independence_verified"] is True and out["stage_promotion"] is False
+
+def test_valid_attestation_is_persisted_for_audit(tmp_path):
+    import sqlite3
+    m,r,t=setup(); db=tmp_path/"audit.db"
+    register_dataset(db,m,CASES,review_attestation=r,trusted_reviewers=t)
+    with sqlite3.connect(db) as con:
+        row=con.execute("SELECT reviewer_id,receipt_json,reviewer_public_key_sha256 FROM reviewer_attestations WHERE dataset_id=?",(m["dataset_id"],)).fetchone()
+    assert row and row[0]=="reviewer-1" and r["signature"] in row[1] and len(row[2])==64
