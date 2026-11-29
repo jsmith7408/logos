@@ -19,12 +19,12 @@ def fixture():
              "content_sha256":metadata["content_sha256"],"scope":SCOPE,
              "reviewed_at":"2026-11-01T00:00:00Z"}
     receipt["signature"]=base64.b64encode(private.sign(canonical_receipt(receipt))).decode()
-    return metadata,cases,key,receipt
+    return metadata,cases,key,receipt,private
 def test_authorized_key_map_contains_reviewer():
-    _,_,key,_=fixture()
+    _,_,key,_,_=fixture()
     assert "reviewer-071" in trusted_key_map([key],required_scope=SCOPE,now=NOW)
 def test_revoked_reviewer_rejected_before_persistence(tmp_path):
-    m,c,k,r=fixture(); k["revoked_at"]="2026-11-20T00:00:00Z"
+    m,c,k,r,_=fixture(); k["revoked_at"]="2026-11-20T00:00:00Z"
     out=authorize_and_register(m,c,[k],r,tmp_path/"x.db",now=NOW)
     assert out["registered"] is False and out["stage_promotion"] is False
 def test_valid_signature_persisted_transactionally(tmp_path):
@@ -44,11 +44,12 @@ def test_registration_is_idempotent(tmp_path):
     out=authorize_and_register(m,c,[k],r,db,now=NOW)
     assert out["registered"] and out["idempotent"]
 def test_cross_split_duplicate_fingerprint_rejected(tmp_path):
-    m,c,k,r=fixture(); db=tmp_path/"x.db"
+    m,c,k,r,private=fixture(); db=tmp_path/"x.db"
     authorize_and_register(m,c,[k],r,db,now=NOW)
     m2={**m,"dataset_id":"second-dataset","split":"test"}
     r2={**r,"dataset_id":"second-dataset"}
-    r2["signature"]=base64.b64encode(Ed25519PrivateKey.generate().sign(b"not-valid")).decode()
-    # Fingerprint collision is checked only after a valid reviewer receipt; invalid receipt fails closed.
-    out=authorize_and_register(m2,c,[k],r2,db,now=NOW)
-    assert out["registered"] is False
+    r2.pop("signature")
+    r2["signature"]=base64.b64encode(private.sign(canonical_receipt(r2))).decode()
+    import pytest
+    with pytest.raises(ValueError,match="another split"):
+        authorize_and_register(m2,c,[k],r2,db,now=NOW)
