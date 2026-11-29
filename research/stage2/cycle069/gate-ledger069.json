@@ -1,9 +1,14 @@
 {
-  "cycle": 69, "stage": 2, "release": "6.0.0a56",
+  "cycle": 69,
+  "stage": 2,
+  "release": "6.0.0a56",
   "implemented": ["Ed25519 reviewer attestation verification","trusted reviewer public-key allowlist","attestation bound to exact dataset ID and canonical SHA-256 fingerprint","explicit authorship and answer-key independence review scope","transactional persistence of signed review receipt and reviewer key fingerprint","conflicting reviewer attestations rejected"],
   "tests": {"combined":"27/27 passed","elapsed_seconds":0.21,"offline_wheel":"passed via pip wheel","fresh_venv_install":"passed","import_smoke":"passed"},
-  "external_reviewer_receipt_available": false, "independent_benchmark_acquired": false,
-  "independence_verified_for_project_datasets": false, "full_inherited_regression":"outstanding",
-  "github_publication":"draft pull request 23 open; review pending", "stage_promotion":false,
-  "limitations":["signature authenticates receipt and trusted key, not reviewer competence or truthfulness","trusted-key provisioning and revocation governance remain external","cryptography is a runtime dependency"]
+  "external_reviewer_receipt_available": false,
+  "independent_benchmark_acquired": false,
+  "independence_verified_for_project_datasets": false,
+  "full_inherited_regression": "outstanding",
+  "github_publication": {"branch":"dev/stage2-cycle069","pull_request":23,"url":"https://github.com/jsmith7408/logos/pull/23","state":"open_draft","base":"dev/stage2-cycle040","head_commit":"f5896f79524e6e66c2e0ccdaa73f9184d10f36c5"},
+  "stage_promotion": false,
+  "limitations": ["signature authenticates receipt and trusted key, not reviewer competence or truthfulness","trusted-key provisioning and revocation governance remain external","cryptography is a runtime dependency"]
 }
