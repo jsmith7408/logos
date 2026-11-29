@@ -1,0 +1,307 @@
+{
+  "cycle": 91,
+  "experiment": {
+    "arms": {
+      "projected": {
+        "gate": {
+          "admit": false,
+          "lost": {
+            "old_heldout": 0,
+            "old_training": 4
+          },
+          "reasons": [
+            "old_training:lost_predictions"
+          ]
+        },
+        "metrics": {
+          "fresh_hope": {
+            "correct": 15,
+            "nll": 4.595956734290171,
+            "perplexity": 99.0828862096427,
+            "tokens": 244
+          },
+          "new_poem": {
+            "correct": 9,
+            "nll": 4.535099080775332,
+            "perplexity": 93.23275242020213,
+            "tokens": 133
+          },
+          "old_heldout": {
+            "correct": 12,
+            "nll": 4.157256338362298,
+            "perplexity": 63.89597295584544,
+            "tokens": 107
+          },
+          "old_training": {
+            "correct": 90,
+            "nll": 2.80474878927862,
+            "perplexity": 16.52292464884398,
+            "tokens": 301
+          }
+        },
+        "model_digest": "60a6330a59363c9c0fa73009fbcdaa9c4eeb964d4894a5d837e18dd2021e513f",
+        "stats": {
+          "conflicts": 24,
+          "negative_alignment": 0,
+          "projections": 24
+        }
+      },
+      "standard": {
+        "gate": {
+          "admit": false,
+          "lost": {
+            "old_heldout": 0,
+            "old_training": 4
+          },
+          "reasons": [
+            "old_training:lost_predictions"
+          ]
+        },
+        "metrics": {
+          "fresh_hope": {
+            "correct": 15,
+            "nll": 4.595421187374193,
+            "perplexity": 99.02983688197672,
+            "tokens": 244
+          },
+          "new_poem": {
+            "correct": 9,
+            "nll": 4.534583682679553,
+            "perplexity": 93.18471281796373,
+            "tokens": 133
+          },
+          "old_heldout": {
+            "correct": 12,
+            "nll": 4.156883499890141,
+            "perplexity": 63.87215451940229,
+            "tokens": 107
+          },
+          "old_training": {
+            "correct": 90,
+            "nll": 2.805038034590916,
+            "perplexity": 16.527704518588216,
+            "tokens": 301
+          }
+        },
+        "model_digest": "49f9e3b48d6d6099b45aed687397cd7d53cf884d6657051b1070099d4b47b685",
+        "stats": {
+          "conflicts": 24,
+          "negative_alignment": 0,
+          "projections": 0
+        }
+      }
+    },
+    "baseline": {
+      "fresh_hope": {
+        "correct": 16,
+        "nll": 4.623769938614678,
+        "perplexity": 101.87738054640377,
+        "tokens": 244
+      },
+      "new_poem": {
+        "correct": 7,
+        "nll": 4.588000391581347,
+        "perplexity": 98.29767665075158,
+        "tokens": 133
+      },
+      "old_heldout": {
+        "correct": 12,
+        "nll": 4.177942376559095,
+        "perplexity": 65.23149318078356,
+        "tokens": 107
+      },
+      "old_training": {
+        "correct": 87,
+        "nll": 2.80615061702666,
+        "perplexity": 16.54610318545768,
+        "tokens": 301
+      }
+    },
+    "lr": 0.003,
+    "replay_pool": 87,
+    "seed": 9101,
+    "selected": [
+      {
+        "margin": 1.0505631354291012,
+        "pool_index": 2
+      },
+      {
+        "margin": 0.4406175906063501,
+        "pool_index": 55
+      },
+      {
+        "margin": 0.0651016176827115,
+        "pool_index": 29
+      },
+      {
+        "margin": 0.47423666607186643,
+        "pool_index": 3
+      },
+      {
+        "margin": 0.8842183388046525,
+        "pool_index": 46
+      },
+      {
+        "margin": 0.0028369757216353264,
+        "pool_index": 60
+      },
+      {
+        "margin": 0.8123789175564649,
+        "pool_index": 56
+      },
+      {
+        "margin": 0.22003914751724896,
+        "pool_index": 8
+      },
+      {
+        "margin": -0.14040643864569358,
+        "pool_index": 74
+      },
+      {
+        "margin": -0.1545943782511685,
+        "pool_index": 39
+      },
+      {
+        "margin": 0.17911851030225545,
+        "pool_index": 81
+      },
+      {
+        "margin": 0.1226282199662343,
+        "pool_index": 66
+      },
+      {
+        "margin": 0.6844704199143381,
+        "pool_index": 55
+      },
+      {
+        "margin": -0.2225904147231672,
+        "pool_index": 77
+      },
+      {
+        "margin": 0.1678133984683834,
+        "pool_index": 23
+      },
+      {
+        "margin": 0.22223096822793043,
+        "pool_index": 29
+      },
+      {
+        "margin": 0.7062136265073109,
+        "pool_index": 51
+      },
+      {
+        "margin": 0.3070878663475254,
+        "pool_index": 8
+      },
+      {
+        "margin": 0.103935686863184,
+        "pool_index": 33
+      },
+      {
+        "margin": 0.3804036448901398,
+        "pool_index": 16
+      },
+      {
+        "margin": 0.916129683397874,
+        "pool_index": 5
+      },
+      {
+        "margin": 0.1463897203827873,
+        "pool_index": 36
+      },
+      {
+        "margin": 0.6981980060474111,
+        "pool_index": 59
+      },
+      {
+        "margin": 0.34168355355129254,
+        "pool_index": 23
+      },
+      {
+        "margin": 0.21035844311791774,
+        "pool_index": 45
+      },
+      {
+        "margin": 0.27559676323927107,
+        "pool_index": 8
+      },
+      {
+        "margin": 0.5162048819532057,
+        "pool_index": 72
+      },
+      {
+        "margin": 0.49658943672858946,
+        "pool_index": 71
+      },
+      {
+        "margin": 0.5496270999127804,
+        "pool_index": 19
+      },
+      {
+        "margin": 0.39719565971487913,
+        "pool_index": 50
+      },
+      {
+        "margin": 0.22864834856408311,
+        "pool_index": 33
+      },
+      {
+        "margin": 0.8020102810987888,
+        "pool_index": 51
+      },
+      {
+        "margin": 0.6730804751600497,
+        "pool_index": 19
+      },
+      {
+        "margin": 0.7703261689758367,
+        "pool_index": 55
+      },
+      {
+        "margin": 0.8320251611707659,
+        "pool_index": 61
+      },
+      {
+        "margin": 0.283302208160638,
+        "pool_index": 75
+      },
+      {
+        "margin": 0.36224994335412664,
+        "pool_index": 45
+      },
+      {
+        "margin": 0.08530944370857885,
+        "pool_index": 70
+      },
+      {
+        "margin": 0.26919248082809943,
+        "pool_index": 20
+      },
+      {
+        "margin": -0.2659027848593647,
+        "pool_index": 74
+      }
+    ],
+    "updates": 40
+  },
+  "independence_verified": false,
+  "inherited_checks": 18,
+  "installed_passed": 45,
+  "production_activation": false,
+  "projection_seed": 9102,
+  "randomized_projection_checks": 100,
+  "release": "6.0.0a78",
+  "root_batch_counts": [
+    86,
+    155,
+    113,
+    102
+  ],
+  "root_files": 59,
+  "root_subtests": 9,
+  "root_tests": 456,
+  "stage": 2,
+  "stage_promotion": false,
+  "targeted_source_passed": 45,
+  "v5_modified": false
+}
