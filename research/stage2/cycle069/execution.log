@@ -1,0 +1,11 @@
+Cycle 069 execution record
+Command: PYTHONPATH=package pytest -q test_provenance067.py test_heldout_gate068.py test_review_attestation069.py test_acceptance066.py
+Result: 26 passed in 0.20s
+Build: python -m build unavailable (build.__main__ missing)
+Fallback: python -m pip wheel . --no-deps --no-build-isolation
+Wheel: logos_stage2-6.0.0a56-py3-none-any.whl
+Wheel SHA-256: 61975a78068263cf660191c3fa3bbe4ccdf9b9b946b2f81fa8a53f9703392788
+Clean venv install: PASS
+Import smoke: PASS
+External reviewer receipt: NOT AVAILABLE
+Independent benchmark: NOT ACQUIRED
