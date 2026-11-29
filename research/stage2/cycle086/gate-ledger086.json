@@ -1,0 +1,106 @@
+{
+  "cycle": 86,
+  "exact_resume": true,
+  "experiment": {
+    "adam": {
+      "new_poem": {
+        "correct": 7,
+        "nll": 4.588000391581347,
+        "perplexity": 98.29767665075158,
+        "tokens": 133
+      },
+      "old_heldout": {
+        "correct": 12,
+        "nll": 4.177942376559095,
+        "perplexity": 65.23149318078356,
+        "tokens": 107
+      },
+      "old_training": {
+        "correct": 87,
+        "nll": 2.80615061702666,
+        "perplexity": 16.54610318545768,
+        "tokens": 301
+      }
+    },
+    "adam_generation": "What the feeeeeeeeeee",
+    "baseline_new": {
+      "bigram": {
+        "correct": 11,
+        "perplexity": 176.19727986323687,
+        "tokens": 133
+      },
+      "unigram": {
+        "correct": 6,
+        "perplexity": 70.79205952230528,
+        "tokens": 133
+      }
+    },
+    "baseline_old": {
+      "bigram": {
+        "correct": 18,
+        "perplexity": 139.14253739782032,
+        "tokens": 107
+      },
+      "unigram": {
+        "correct": 9,
+        "perplexity": 58.15116983977969,
+        "tokens": 107
+      }
+    },
+    "clipped_updates": 180,
+    "seed": 8601,
+    "sgd": {
+      "new_poem": {
+        "correct": 6,
+        "nll": 4.628900002082056,
+        "perplexity": 102.4013608514513,
+        "tokens": 133
+      },
+      "old_heldout": {
+        "correct": 15,
+        "nll": 4.256511636713849,
+        "perplexity": 70.56340283913084,
+        "tokens": 107
+      },
+      "old_training": {
+        "correct": 79,
+        "nll": 3.0077723681458415,
+        "perplexity": 20.242257366098514,
+        "tokens": 301
+      }
+    },
+    "start": {
+      "new_poem": {
+        "correct": 8,
+        "nll": 5.60223634527741,
+        "perplexity": 271.0318509833763,
+        "tokens": 133
+      },
+      "old_heldout": {
+        "correct": 5,
+        "nll": 5.517464178204081,
+        "perplexity": 249.00280916895014,
+        "tokens": 107
+      },
+      "old_training": {
+        "correct": 102,
+        "nll": 2.8829410961545188,
+        "perplexity": 17.866743792692716,
+        "tokens": 301
+      }
+    },
+    "train_bytes": 1080,
+    "train_tokens": 764,
+    "updates_per_arm": 180,
+    "vocab": 288
+  },
+  "full_root_regression_complete": false,
+  "independence_verified": false,
+  "inherited_checks": 14,
+  "installed_passed": 24,
+  "release": "6.0.0a73",
+  "stage": 2,
+  "stage_promotion": false,
+  "targeted_source_passed": 81,
+  "v5_modified": false
+}
