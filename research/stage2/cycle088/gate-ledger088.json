@@ -1,0 +1,136 @@
+{
+  "active_checkpoint_changed": false,
+  "cycle": 88,
+  "experiment": {
+    "active_checkpoint": "checkpoint086.json",
+    "baseline": {
+      "new_poem": {
+        "correct": 7,
+        "nll": 4.588000391581347,
+        "perplexity": 98.29767665075158,
+        "tokens": 133
+      },
+      "old_heldout": {
+        "correct": 12,
+        "nll": 4.177942376559095,
+        "perplexity": 65.23149318078356,
+        "tokens": 107
+      },
+      "old_training": {
+        "correct": 87,
+        "nll": 2.80615061702666,
+        "perplexity": 16.54610318545768,
+        "tokens": 301
+      }
+    },
+    "config": {
+      "depth": 1,
+      "heads": 8,
+      "hidden": 64,
+      "vocab": 288,
+      "width": 32
+    },
+    "expanded_initial": {
+      "new_poem": {
+        "correct": 7,
+        "nll": 4.588000391581347,
+        "perplexity": 98.29767665075158,
+        "tokens": 133
+      },
+      "old_heldout": {
+        "correct": 12,
+        "nll": 4.177942376559095,
+        "perplexity": 65.23149318078356,
+        "tokens": 107
+      },
+      "old_training": {
+        "correct": 87,
+        "nll": 2.80615061702666,
+        "perplexity": 16.54610318545768,
+        "tokens": 301
+      }
+    },
+    "expansion_seed": 8801,
+    "final": {
+      "expanded": {
+        "new_poem": {
+          "correct": 8,
+          "nll": 4.599737038444488,
+          "perplexity": 99.45815853085158,
+          "tokens": 133
+        },
+        "old_heldout": {
+          "correct": 12,
+          "nll": 4.21257636787644,
+          "perplexity": 67.53029877294365,
+          "tokens": 107
+        },
+        "old_training": {
+          "correct": 92,
+          "nll": 2.822367044221292,
+          "perplexity": 16.816609256174523,
+          "tokens": 301
+        }
+      },
+      "small": {
+        "new_poem": {
+          "correct": 8,
+          "nll": 4.582255902170563,
+          "perplexity": 97.73462545728643,
+          "tokens": 133
+        },
+        "old_heldout": {
+          "correct": 13,
+          "nll": 4.175963694511286,
+          "perplexity": 65.10254840869803,
+          "tokens": 107
+        },
+        "old_training": {
+          "correct": 92,
+          "nll": 2.7988336734363775,
+          "perplexity": 16.425478123363003,
+          "tokens": 301
+        }
+      }
+    },
+    "gates": {
+      "expanded": {
+        "admit": false,
+        "reasons": [
+          "new_poem:no_nll_improvement"
+        ]
+      },
+      "small": {
+        "admit": true,
+        "reasons": []
+      }
+    },
+    "learning_rate": 0.0005,
+    "logit_coordinates": 156672,
+    "max_initial_logit_difference": 0.0,
+    "parameters": [
+      5108,
+      26848
+    ],
+    "position_period": 8,
+    "seed": 8802,
+    "updates": 30
+  },
+  "independence_verified": false,
+  "inherited_checks": 15,
+  "installed_passed": 32,
+  "release": "6.0.0a75",
+  "root_batch_counts": [
+    79,
+    140,
+    102,
+    101
+  ],
+  "root_files": 56,
+  "root_subtests": 9,
+  "root_tests": 422,
+  "stage": 2,
+  "stage_promotion": false,
+  "targeted_source_passed": 103,
+  "v5_modified": false
+}

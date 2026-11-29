@@ -1,0 +1,44 @@
+--- a/package/logos_stage2/stacked087.py
++++ b/package/logos_stage2/stacked087.py
+@@ -32,7 +32,7 @@
+         p[k]=[[1. if name in ('g1','g2') else 0. if name in ('b1','b2','beta1','beta2') else rng.uniform(-1,1)/math.sqrt(m) for _ in range(n)] for _ in range(m)]
+     return p
+ 
+-def forward(config,params,ids,budget=4000000):
++def forward(config,params,ids,budget=4000000,*,position_period=None):
+     v,d,h,f,l=dimensions(config); t=Tape(budget); t.charge(parameter_count(config))
+     if type(params) is not dict or len(params)!=2+l*(9+3*h): raise ValueError('parameter keys')
+     p={}
+@@ -41,7 +41,9 @@
+         if type(a) is not list or len(a)!=m or any(type(r) is not list or len(r)!=n for r in a): raise ValueError('parameter shape')
+         p[k]=t.tensor(a)
+     x=embedding(p['emb'],ids); m=x.m; t.charge(m*d+m*m)
+-    pos=t.tensor([[.1*(math.sin(i/(10000**(2*(j//2)/d))) if j%2==0 else math.cos(i/(10000**(2*(j//2)/d)))) for j in range(d)] for i in range(m)])
++    period=d if position_period is None else position_period
++    if type(period) is not int or period<1 or d%period: raise ValueError('position period')
++    pos=t.tensor([[.1*(math.sin(i/(10000**(2*((j%period)//2)/period))) if (j%period)%2==0 else math.cos(i/(10000**(2*((j%period)//2)/period)))) for j in range(d)] for i in range(m)])
+     x=x.add(pos); mask=[j<=i for i in range(m) for j in range(m)]
+     for i in range(l):
+         a=f'{i}.'
+@@ -51,8 +53,8 @@
+         x=norm(x.add(x.matmul(q('ff1')).add(q('b1')).relu().matmul(q('ff2')).add(q('b2'))),q('g2'),q('beta2'))
+     return x.matmul(p['out']),p
+ 
+-def step(config,p,s,ids,targets,*,lr=.003,clip=1.,budget=4000000):
+-    logits,nodes=forward(config,p,ids,budget); loss=cross_entropy(logits,targets); g=loss.backward()
++def step(config,p,s,ids,targets,*,lr=.003,clip=1.,budget=4000000,position_period=None):
++    logits,nodes=forward(config,p,ids,budget,position_period=position_period); loss=cross_entropy(logits,targets); g=loss.backward()
+     logits.tape.charge(12*parameter_count(config))
+     q,z,n=update(p,s,{k:g[node] for k,node in nodes.items()},lr=lr,clip=clip)
+     return q,z,loss.data[0],n
+--- a/package/pyproject.toml
++++ b/package/pyproject.toml
+@@ -3,7 +3,7 @@
+ build-backend = 'setuptools.build_meta'
+ [project]
+ name = 'logos-stage2'
+-version = '6.0.0a74'
++version = '6.0.0a75'
+ requires-python = '>=3.10'
+ dependencies = ['cryptography>=41']
+ [project.scripts]
